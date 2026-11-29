@@ -1,6 +1,6 @@
-FROM ghcr.io/astral-sh/uv:0.13.0@sha256:cdc6093146eb3ff6a40107b38f008b789e050e77ad87865e381d9917da55a168 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
-FROM langchain/langgraph-api:3.11@sha256:5e2279e2a21b627a8f76ef178deb58c612d0124abd0f3349b47402af3231c529 AS production-deps
+FROM langchain/langgraph-api:3.14@sha256:8c38442c322bba2568d97afa552e828cb276f0a2de33551f93a805c53b4c76cb AS production-deps
 
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
@@ -28,7 +28,7 @@ RUN --mount=type=bind,from=uv_cache,target=/root/.cache/uv,rw \
     SSL_CERT_FILE=/tmp/host-ca-certificates.crt \
     uv sync --locked --no-dev --no-editable
 
-FROM langchain/langgraph-api:3.11@sha256:5e2279e2a21b627a8f76ef178deb58c612d0124abd0f3349b47402af3231c529 AS production
+FROM langchain/langgraph-api:3.14@sha256:8c38442c322bba2568d97afa552e828cb276f0a2de33551f93a805c53b4c76cb AS production
 
 ARG APP_UID=10001
 ARG APP_GID=10001
@@ -93,7 +93,7 @@ EXPOSE 8000
 
 USER 10001:10001
 
-FROM python:3.11-slim-bookworm@sha256:0a310eeecf4e1f5a0743f9a6520c90c88d089c903ca5fd283f501e3a805f5f89 AS development
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS development
 
 ARG APP_UID=10001
 ARG APP_GID=10001
