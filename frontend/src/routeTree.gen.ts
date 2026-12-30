@@ -9,36 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as MarketRouteImport } from './routes/market'
-import { Route as EvidenceRouteImport } from './routes/evidence'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EvidenceIndexRouteImport } from './routes/evidence.index'
+import { Route as AgentsRouteImport } from './routes/agents'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as MarketRouteImport } from './routes/market'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AgentsIndexRouteImport } from './routes/agents.index'
-import { Route as EvidenceCompareRouteImport } from './routes/evidence.compare'
-import { Route as EvidenceExperimentIdRouteImport } from './routes/evidence.$experimentId'
 import { Route as AgentsAgentIdRouteImport } from './routes/agents.$agentId'
+import { Route as EvidenceIndexRouteImport } from './routes/evidence.index'
+import { Route as EvidenceExperimentIdRouteImport } from './routes/evidence.$experimentId'
+import { Route as EvidenceCompareRouteImport } from './routes/evidence.compare'
 
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketRoute = MarketRouteImport.update({
-  id: '/market',
-  path: '/market',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EvidenceRoute = EvidenceRouteImport.update({
-  id: '/evidence',
-  path: '/evidence',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgentsRoute = AgentsRouteImport.update({
@@ -46,24 +31,39 @@ const AgentsRoute = AgentsRouteImport.update({
   path: '/agents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EvidenceIndexRoute = EvidenceIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => EvidenceRoute,
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AgentsIndexRoute = AgentsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AgentsRoute,
 } as any)
-const EvidenceCompareRoute = EvidenceCompareRouteImport.update({
-  id: '/compare',
-  path: '/compare',
+const AgentsAgentIdRoute = AgentsAgentIdRouteImport.update({
+  id: '/$agentId',
+  path: '/$agentId',
+  getParentRoute: () => AgentsRoute,
+} as any)
+const EvidenceIndexRoute = EvidenceIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => EvidenceRoute,
 } as any)
 const EvidenceExperimentIdRoute = EvidenceExperimentIdRouteImport.update({
@@ -71,10 +71,10 @@ const EvidenceExperimentIdRoute = EvidenceExperimentIdRouteImport.update({
   path: '/$experimentId',
   getParentRoute: () => EvidenceRoute,
 } as any)
-const AgentsAgentIdRoute = AgentsAgentIdRouteImport.update({
-  id: '/$agentId',
-  path: '/$agentId',
-  getParentRoute: () => AgentsRoute,
+const EvidenceCompareRoute = EvidenceCompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => EvidenceRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -166,32 +166,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/market': {
-      id: '/market'
-      path: '/market'
-      fullPath: '/market'
-      preLoaderRoute: typeof MarketRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/evidence': {
-      id: '/evidence'
-      path: '/evidence'
-      fullPath: '/evidence'
-      preLoaderRoute: typeof EvidenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agents': {
@@ -201,19 +180,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/evidence/': {
-      id: '/evidence/'
-      path: '/'
-      fullPath: '/evidence/'
-      preLoaderRoute: typeof EvidenceIndexRouteImport
-      parentRoute: typeof EvidenceRoute
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/agents/': {
       id: '/agents/'
@@ -222,11 +215,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentsIndexRouteImport
       parentRoute: typeof AgentsRoute
     }
-    '/evidence/compare': {
-      id: '/evidence/compare'
-      path: '/compare'
-      fullPath: '/evidence/compare'
-      preLoaderRoute: typeof EvidenceCompareRouteImport
+    '/agents/$agentId': {
+      id: '/agents/$agentId'
+      path: '/$agentId'
+      fullPath: '/agents/$agentId'
+      preLoaderRoute: typeof AgentsAgentIdRouteImport
+      parentRoute: typeof AgentsRoute
+    }
+    '/evidence/': {
+      id: '/evidence/'
+      path: '/'
+      fullPath: '/evidence/'
+      preLoaderRoute: typeof EvidenceIndexRouteImport
       parentRoute: typeof EvidenceRoute
     }
     '/evidence/$experimentId': {
@@ -236,12 +236,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EvidenceExperimentIdRouteImport
       parentRoute: typeof EvidenceRoute
     }
-    '/agents/$agentId': {
-      id: '/agents/$agentId'
-      path: '/$agentId'
-      fullPath: '/agents/$agentId'
-      preLoaderRoute: typeof AgentsAgentIdRouteImport
-      parentRoute: typeof AgentsRoute
+    '/evidence/compare': {
+      id: '/evidence/compare'
+      path: '/compare'
+      fullPath: '/evidence/compare'
+      preLoaderRoute: typeof EvidenceCompareRouteImport
+      parentRoute: typeof EvidenceRoute
     }
   }
 }
